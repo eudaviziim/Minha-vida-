@@ -1,1797 +1,298 @@
-/* =========================================================
-   DAVI — SITE PESSOAL
-   OTIMIZADO PARA CELULAR E NAVEGADOR DO INSTAGRAM
-   ========================================================= */
+
+/* ========================================
+   CONFIGURAÇÕES GERAIS
+======================================== */
 
 * {
-  box-sizing: border-box;
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
 }
 
 html {
-  width: 100%;
-  min-height: 100%;
-
+  background: #080808;
   scroll-behavior: smooth;
 }
 
 body {
-  width: 100%;
   min-height: 100vh;
-
-  font-family:
-    'Space Grotesk',
-    'Segoe UI',
-    sans-serif;
-
+  background: #080808;
   color: #fff;
-
-  background: #030407;
-
   overflow-x: hidden;
 
   opacity: 0;
-
-  animation:
-    entradaPagina .7s ease forwards;
+  animation: entradaPagina 1s ease forwards;
 }
-
-
-/* =========================================================
-   SAÍDA DA PÁGINA
-   ========================================================= */
-
-body.saindo {
-  opacity: 0;
-
-  transition:
-    opacity .22s ease;
-}
-
-
-/* =========================================================
-   BLOQUEAR SCROLL QUANDO FOTO ESTÁ ABERTA
-   ========================================================= */
-
-body.no-scroll {
-  overflow: hidden !important;
-
-  height: 100vh !important;
-
-  height: 100dvh !important;
-
-  touch-action: none;
-}
-
-
-/* =========================================================
-   ENTRADA
-   ========================================================= */
 
 @keyframes entradaPagina {
-
-  from {
-    opacity: 0;
-  }
-
   to {
     opacity: 1;
   }
-
 }
 
-
-/* =========================================================
-   FUNDO ANIMADO
-   ========================================================= */
-
-#bg-3d {
-
-  position: fixed;
-
-  top: 0;
-  left: 0;
-
-  width: 100vw;
-  width: 100dvw;
-
-  height: 100vh;
-  height: 100dvh;
-
-  z-index: 0;
-
-  display: block;
-
-  pointer-events: none;
-
-  background: transparent;
-
-  opacity: 0;
-
-  animation:
-    aparecerFundo 1.2s ease forwards;
-
-}
-
-
-@keyframes aparecerFundo {
-
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-
-}
-
-
-/* =========================================================
-   LUZ NO FUNDO
-   ========================================================= */
-
-body::before {
-
-  content: "";
-
-  position: fixed;
-
-  width: 300px;
-  height: 300px;
-
-  left: 50%;
-  top: 40%;
-
-  transform:
-    translate(-50%, -50%);
-
-  border-radius: 50%;
-
-  background:
-    rgba(0, 210, 255, .055);
-
-  filter: blur(80px);
-
-  pointer-events: none;
-
-  z-index: 0;
-
-  animation:
-    pulsarLuz 5s ease-in-out infinite;
-
-}
-
-
-@keyframes pulsarLuz {
-
-  0%,
-  100% {
-
-    opacity: .4;
-
-    transform:
-      translate(-50%, -50%)
-      scale(.9);
-
-  }
-
-  50% {
-
-    opacity: 1;
-
-    transform:
-      translate(-50%, -50%)
-      scale(1.1);
-
-  }
-
-}
-
-
-/* =========================================================
-   CONTEÚDO FICA ACIMA DO FUNDO
-   ========================================================= */
-
-.hero-fullscreen,
-.header-paginas,
-section,
-.playlist,
-footer {
-
-  position: relative;
-
-  z-index: 1;
-
-}
-
-
-/* =========================================================
-   PÁGINA INICIAL
-   ========================================================= */
-
-.hero-fullscreen {
-
-  width: 100%;
-
-  min-height:
-    calc(100vh - 65px);
-
-  min-height:
-    calc(100dvh - 65px);
-
-  display: flex;
-
-  justify-content: center;
-
-  align-items: center;
-
-  padding:
-    30px 18px;
-
-}
-
-
-.hero-content {
-
-  width: 100%;
-
-  max-width: 500px;
-
-  display: flex;
-
-  flex-direction: column;
-
-  align-items: center;
-
-  text-align: center;
-
-  gap: 22px;
-
-}
-
-
-/* =========================================================
-   ETIQUETA
-   ========================================================= */
-
-.hero-badge {
-
-  display: inline-flex;
-
-  align-items: center;
-
-  justify-content: center;
-
-  padding:
-    8px 15px;
-
-  border-radius: 50px;
-
-  border:
-    1px solid
-    rgba(0, 217, 255, .25);
-
-  background:
-    rgba(0, 217, 255, .05);
-
-  color: #73e8ff;
-
-  font-size: .78rem;
-
-  box-shadow:
-    0 0 20px
-    rgba(0, 217, 255, .08);
-
-  animation:
-    aparecerBadge .8s ease both,
-    flutuarBadge 3s ease-in-out
-    infinite 1s;
-
-}
-
-
-@keyframes aparecerBadge {
-
-  from {
-
-    opacity: 0;
-
-    transform:
-      translateY(-15px);
-
-  }
-
-  to {
-
-    opacity: 1;
-
-    transform:
-      translateY(0);
-
-  }
-
-}
-
-
-@keyframes flutuarBadge {
-
-  0%,
-  100% {
-
-    transform:
-      translateY(0);
-
-  }
-
-  50% {
-
-    transform:
-      translateY(-4px);
-
-  }
-
-}
-
-
-/* =========================================================
-   TÍTULO
-   ========================================================= */
-
-.bem-vindo-animado {
-
-  font-size:
-    clamp(3rem, 16vw, 5.5rem);
-
-  line-height: .95;
-
-  font-weight: 800;
-
-  letter-spacing: -3px;
-
-  background:
-    linear-gradient(
-      90deg,
-      #00d9ff,
-      #4facfe,
-      #ffffff,
-      #00d9ff
-    );
-
-  background-size: 300%;
-
-  -webkit-background-clip: text;
-
-  background-clip: text;
-
-  color: transparent;
-
-  filter:
-    drop-shadow(
-      0 0 12px
-      rgba(0, 217, 255, .5)
-    );
-
-  animation:
-    aparecerTitulo
-    1s cubic-bezier(.16,1,.3,1)
-    both,
-
-    moverGradiente
-    5s linear infinite;
-
-}
-
-
-@keyframes aparecerTitulo {
-
-  from {
-
-    opacity: 0;
-
-    transform:
-      translateY(35px)
-      scale(.8);
-
-    filter: blur(12px);
-
-  }
-
-  to {
-
-    opacity: 1;
-
-    transform:
-      translateY(0)
-      scale(1);
-
-    filter:
-      drop-shadow(
-        0 0 12px
-        rgba(0, 217, 255, .5)
-      );
-
-  }
-
-}
-
-
-@keyframes moverGradiente {
-
-  from {
-
-    background-position:
-      0%;
-
-  }
-
-  to {
-
-    background-position:
-      300%;
-
-  }
-
-}
-
-
-/* =========================================================
-   SUBTÍTULO
-   ========================================================= */
-
-.hero-subtitle {
-
-  width: 100%;
-
-  max-width: 380px;
-
-  color: #91a7ae;
-
-  font-size: .95rem;
-
-  line-height: 1.6;
-
-  animation:
-    aparecerSubtitulo
-    .9s ease .2s both;
-
-}
-
-
-@keyframes aparecerSubtitulo {
-
-  from {
-
-    opacity: 0;
-
-    transform:
-      translateY(15px);
-
-  }
-
-  to {
-
-    opacity: 1;
-
-    transform:
-      translateY(0);
-
-  }
-
-}
-
-
-/* =========================================================
-   MENU PRINCIPAL
-   ========================================================= */
-
-.menu-hero {
-
-  width: 100%;
-
-  max-width: 390px;
-
-  display: grid;
-
-  grid-template-columns:
-    1fr 1fr;
-
-  gap: 12px;
-
-  margin-top: 8px;
-
-}
-
-
-.menu-hero a {
-
-  position: relative;
-
-  min-height: 55px;
-
-  display: flex;
-
-  align-items: center;
-
-  justify-content: center;
-
-  color: #00d9ff !important;
-
-  text-decoration: none !important;
-
-  font-size: .98rem;
-
-  font-weight: 700;
-
-  padding:
-    13px 10px;
-
-  border-radius: 15px;
-
-  border:
-    1px solid
-    rgba(0, 217, 255, .25);
-
-  background:
-    linear-gradient(
-      145deg,
-      rgba(0,217,255,.09),
-      rgba(255,255,255,.02)
-    );
-
-  backdrop-filter: blur(8px);
-
-  -webkit-backdrop-filter: blur(8px);
-
-  box-shadow:
-    0 8px 25px
-    rgba(0,0,0,.35);
-
-  overflow: hidden;
-
-  transition:
-    transform .25s ease,
-    border-color .25s ease,
-    box-shadow .25s ease,
-    background .25s ease;
-
-  animation:
-    aparecerBotao
-    .7s cubic-bezier(.16,1,.3,1)
-    both;
-
-}
-
-
-.menu-hero a:nth-child(1) {
-  animation-delay: .35s;
-}
-
-.menu-hero a:nth-child(2) {
-  animation-delay: .45s;
-}
-
-.menu-hero a:nth-child(3) {
-  animation-delay: .55s;
-}
-
-.menu-hero a:nth-child(4) {
-  animation-delay: .65s;
-}
-
-
-@keyframes aparecerBotao {
-
-  from {
-
-    opacity: 0;
-
-    transform:
-      translateY(25px)
-      scale(.9);
-
-  }
-
-  to {
-
-    opacity: 1;
-
-    transform:
-      translateY(0)
-      scale(1);
-
-  }
-
-}
-
-
-/* =========================================================
-   BRILHO DOS BOTÕES
-   ========================================================= */
-
-.menu-hero a::before {
-
-  content: "";
-
-  position: absolute;
-
-  top: 0;
-
-  left: -120%;
-
-  width: 80%;
-
-  height: 100%;
-
-  background:
-    linear-gradient(
-      90deg,
-      transparent,
-      rgba(255,255,255,.20),
-      transparent
-    );
-
-  transform:
-    skewX(-20deg);
-
-  transition:
-    left .6s ease;
-
-}
-
-
-.menu-hero a:hover::before {
-
-  left: 140%;
-
-}
-
-
-.menu-hero a:hover {
-
-  color: #fff !important;
-
-  border-color:
-    #00d9ff;
-
-  transform:
-    translateY(-4px);
-
-  background:
-    rgba(0,217,255,.13);
-
-  box-shadow:
-    0 0 20px
-    rgba(0,217,255,.20);
-
-}
-
-
-.menu-hero a:active {
-
-  transform:
-    scale(.95);
-
-}
-
-
-/* =========================================================
-   CABEÇALHO DAS PÁGINAS
-   ========================================================= */
-
-.header-paginas {
-
-  width: 100%;
-
-  display: flex;
-
-  flex-direction: column;
-
-  align-items: center;
-
-  gap: 17px;
-
-  padding:
-    22px 15px 10px;
-
-  animation:
-    aparecerCabecalho
-    .7s ease both;
-
-}
-
-
-@keyframes aparecerCabecalho {
-
-  from {
-
-    opacity: 0;
-
-    transform:
-      translateY(-20px);
-
-  }
-
-  to {
-
-    opacity: 1;
-
-    transform:
-      translateY(0);
-
-  }
-
-}
-
-
-.header-paginas h1 {
-
-  width: 100%;
-
-  text-align: center;
-
-  font-size:
-    clamp(2rem, 9vw, 3.5rem);
-
-  line-height: 1.1;
-
-  font-weight: 800;
-
-  background:
-    linear-gradient(
-      90deg,
-      #00d9ff,
-      #ffffff,
-      #00d9ff
-    );
-
-  background-size: 200%;
-
-  -webkit-background-clip: text;
-
-  background-clip: text;
-
-  color: transparent;
-
-  animation:
-    moverGradiente
-    4s linear infinite;
-
-  filter:
-    drop-shadow(
-      0 0 12px
-      rgba(0,217,255,.35)
-    );
-
-}
-
-
-/* =========================================================
-   BOTÃO VOLTAR
-   ========================================================= */
-
-.btn-voltar {
-
-  align-self: flex-start;
-
-  display: inline-flex;
-
-  align-items: center;
-
-  min-height: 45px;
-
-  padding:
-    10px 17px;
-
-  color: #00d9ff !important;
-
-  text-decoration: none !important;
-
-  font-size: .9rem;
-
-  font-weight: 700;
-
-  border-radius: 13px;
-
-  border:
-    1px solid
-    rgba(0,217,255,.25);
-
-  background:
-    rgba(0,217,255,.05);
-
-  transition:
-    .25s ease;
-
-}
-
-
-.btn-voltar:hover {
-
-  color: #fff !important;
-
-  border-color:
-    #00d9ff;
-
-  transform:
-    translateX(4px);
-
-  box-shadow:
-    0 0 20px
-    rgba(0,217,255,.2);
-
-}
-
-
-.btn-voltar:active {
-
-  transform:
-    scale(.94);
-
-}
-
-
-/* =========================================================
-   SEÇÕES
-   ========================================================= */
-
-section {
-
-  width: 100%;
-
-  max-width: 1000px;
-
-  margin: 0 auto;
-
-  padding: 15px;
-
-}
-
-
-/* =========================================================
+/* ========================================
    GALERIA
-   ========================================================= */
+======================================== */
 
 .galeria {
-
   width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 12px;
 
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
 
-  grid-template-columns:
-    repeat(
-      2,
-      minmax(0,1fr)
-    );
-
-  gap: 10px;
-
+  align-items: start;
 }
 
-
-/* =========================================================
-   FOTOS
-   ========================================================= */
+/* ========================================
+   MINIATURAS
+======================================== */
 
 .galeria img {
+  display: block;
 
   width: 100%;
-
-  height: 170px;
-
-  display: block;
+  aspect-ratio: 4 / 5;
+  height: auto;
 
   object-fit: cover;
-
-  border-radius: 14px;
-
-  border:
-    1px solid
-    rgba(0,217,255,.18);
-
-  background: #080b0e;
-
-  box-shadow:
-    0 7px 20px
-    rgba(0,0,0,.4);
-
-  cursor: pointer;
-
-  transition:
-    transform .25s ease,
-    border-color .25s ease,
-    box-shadow .25s ease;
-
-  animation:
-    aparecerFoto
-    .6s ease both;
-
-}
-
-
-.galeria img:hover {
-
-  transform:
-    translateY(-3px)
-    scale(1.015);
-
-  border-color:
-    #00d9ff;
-
-  box-shadow:
-    0 0 18px
-    rgba(0,217,255,.2);
-
-}
-
-
-.galeria img:active {
-
-  transform:
-    scale(.97);
-
-}
-
-
-@keyframes aparecerFoto {
-
-  from {
-
-    opacity: 0;
-
-    transform:
-      translateY(20px);
-
-  }
-
-  to {
-
-    opacity: 1;
-
-    transform:
-      translateY(0);
-
-  }
-
-}
-
-
-/* =========================================================
-   VÍDEOS
-   ========================================================= */
-
-.galeria video {
-
-  width: 100%;
-
-  height: 210px;
-
-  display: block;
-
-  object-fit: cover;
-
-  border-radius: 14px;
-
-  border:
-    1px solid
-    rgba(0,217,255,.18);
-
-  background: #000;
-
-  box-shadow:
-    0 7px 20px
-    rgba(0,0,0,.4);
-
-}
-
-
-/* =========================================================
-   MODAL DA FOTO
-   CORRIGIDO PARA CELULAR + INSTAGRAM
-   ========================================================= */
-
-.tela-cheia {
-
-  position: fixed;
-
-  inset: 0;
-
-  width: 100vw;
-
-  width: 100dvw;
-
-  height: 100vh;
-
-  height: 100dvh;
-
-  display: none;
-
-  align-items: center;
-
-  justify-content: center;
-
-  /*
-    Espaço para o botão X e para
-    as barras do navegador/celular.
-  */
-
-  padding:
-    70px
-    15px
-    60px
-    15px;
-
-  background:
-    rgba(0,0,0,.97);
-
-  z-index: 99999;
-
-  touch-action: none;
-
-  overflow: hidden;
-
-}
-
-
-.tela-cheia.ativo {
-
-  display: flex;
-
-  animation:
-    aparecerModal
-    .25s ease both;
-
-}
-
-
-@keyframes aparecerModal {
-
-  from {
-
-    opacity: 0;
-
-  }
-
-  to {
-
-    opacity: 1;
-
-  }
-
-}
-
-
-/* =========================================================
-   IMAGEM GRANDE
-   NÃO DEIXA ESTICAR
-   ========================================================= */
-
-.tela-cheia img {
-
-  display: block;
-
-  /*
-    A largura e a altura ficam automáticas.
-    Isso preserva a proporção original.
-  */
-
-  width: auto !important;
-
-  height: auto !important;
-
-  min-width: 0 !important;
-
-  min-height: 0 !important;
-
-  /*
-    Limite horizontal.
-  */
-
-  max-width: 90vw !important;
-
-  /*
-    Limite vertical.
-    68dvh é importante para o navegador
-    interno do Instagram.
-  */
-
-  max-height: 68dvh !important;
-
-  object-fit: contain;
-
   object-position: center;
 
-  margin: auto;
+  background: #111;
+  border-radius: 7px;
 
-  border-radius: 10px;
+  cursor: zoom-in;
 
-  box-shadow:
-    0 0 35px
-    rgba(0,217,255,.20);
+  opacity: 0;
+  transform: translateY(22px) scale(.97);
 
-  pointer-events: none;
+  transition:
+    opacity .7s ease,
+    transform .6s cubic-bezier(.2,.8,.2,1),
+    filter .35s ease;
 
-  flex-shrink: 1;
-
-  animation:
-    zoomFoto
-    .3s cubic-bezier(.16,1,.3,1)
-    both;
-
+  will-change: transform, opacity;
 }
 
+/* FOTO CARREGADA */
 
-@keyframes zoomFoto {
-
-  from {
-
-    opacity: 0;
-
-    transform:
-      scale(.85);
-
-  }
-
-  to {
-
-    opacity: 1;
-
-    transform:
-      scale(1);
-
-  }
-
+.galeria img.carregada {
+  opacity: 1;
+  transform: translateY(0) scale(1);
 }
 
+/* EFEITO AO PASSAR O MOUSE */
 
-/* =========================================================
-   X
-   ÚNICA FORMA DE FECHAR
-   ========================================================= */
+@media (hover: hover) {
+  .galeria img:hover {
+    filter: brightness(1.08);
+    transform: scale(1.025);
+    z-index: 2;
+  }
+}
 
-#fechar {
+/* ========================================
+   RESPONSIVIDADE
+======================================== */
 
+/* TABLETS */
+
+@media (min-width: 700px) {
+  .galeria {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    padding: 20px;
+  }
+}
+
+/* COMPUTADORES */
+
+@media (min-width: 1100px) {
+  .galeria {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    padding: 26px;
+  }
+}
+
+/* TELAS GRANDES */
+
+@media (min-width: 1600px) {
+  .galeria {
+    gap: 24px;
+    padding: 30px;
+  }
+}
+
+/* ========================================
+   TELA DE FOTO AMPLIADA
+======================================== */
+
+.tela-cheia {
   position: fixed;
-
-  top:
-    max(12px, env(safe-area-inset-top));
-
-  right:
-    max(12px, env(safe-area-inset-right));
-
-  width: 48px;
-
-  height: 48px;
+  inset: 0;
+  z-index: 9999;
 
   display: flex;
-
   align-items: center;
-
   justify-content: center;
 
+  padding: 20px;
+
+  background: rgba(0, 0, 0, .97);
+
+  opacity: 0;
+  visibility: hidden;
+
+  transition:
+    opacity .35s ease,
+    visibility .35s ease;
+}
+
+.tela-cheia.ativo {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* FOTO ORIGINAL */
+
+#imgGrande {
+  display: block;
+
+  width: auto;
+  height: auto;
+
+  max-width: 95vw;
+  max-height: 90vh;
+
+  object-fit: contain;
+  aspect-ratio: auto;
+
+  border-radius: 3px;
+
+  opacity: 0;
+  transform: scale(.94);
+
+  transition:
+    opacity .35s ease,
+    transform .4s cubic-bezier(.2,.8,.2,1);
+}
+
+#imgGrande.foto-pronta {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ========================================
+   BOTÃO FECHAR
+======================================== */
+
+#fechar {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+
+  width: 45px;
+  height: 45px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
   border-radius: 50%;
 
   color: #fff;
+  background: rgba(255,255,255,.08);
 
-  background:
-    rgba(20,25,28,.90);
-
-  border:
-    1px solid
-    rgba(255,255,255,.20);
-
-  font-size: 2rem;
-
+  font-size: 34px;
+  font-weight: 300;
   line-height: 1;
 
   cursor: pointer;
-
-  z-index: 100000;
+  z-index: 10;
 
   transition:
-    transform .25s ease,
-    color .25s ease,
-    border-color .25s ease,
-    box-shadow .25s ease;
-
-  -webkit-tap-highlight-color:
-    transparent;
-
+    background .25s ease,
+    transform .25s ease;
 }
-
 
 #fechar:hover {
-
-  color:
-    #00d9ff;
-
-  border-color:
-    #00d9ff;
-
-  transform:
-    rotate(90deg);
-
-  box-shadow:
-    0 0 20px
-    rgba(0,217,255,.3);
-
+  background: rgba(255,255,255,.18);
+  transform: rotate(90deg);
 }
 
-
-#fechar:active {
-
-  transform:
-    rotate(90deg)
-    scale(.9);
-
-}
-
-
-/* =========================================================
-   PLAYLIST
-   ========================================================= */
-
-.playlist {
-
-  width: 100%;
-
-  max-width: 1000px;
-
-  margin: 0 auto;
-
-  padding: 15px;
-
-  display: grid;
-
-  grid-template-columns: 1fr;
-
-  gap: 17px;
-
-}
-
-
-.card-musica {
-
-  width: 100%;
-
-  padding: 8px;
-
-  border-radius: 17px;
-
-  border:
-    1px solid
-    rgba(0,217,255,.15);
-
-  background:
-    linear-gradient(
-      145deg,
-      rgba(0,217,255,.06),
-      rgba(255,255,255,.015)
-    );
-
-  box-shadow:
-    0 10px 30px
-    rgba(0,0,0,.35);
-
-  animation:
-    aparecerMusica
-    .6s ease both;
-
-  transition:
-    transform .25s ease,
-    border-color .25s ease;
-
-}
-
-
-.card-musica:hover {
-
-  transform:
-    translateY(-3px);
-
-  border-color:
-    rgba(0,217,255,.4);
-
-}
-
-
-.card-musica iframe {
-
-  width: 100%;
-
-  height: 220px;
-
-  display: block;
-
-  border: 0;
-
-  border-radius: 12px;
-
-}
-
-
-@keyframes aparecerMusica {
-
-  from {
-
-    opacity: 0;
-
-    transform:
-      translateY(20px);
-
-  }
-
-  to {
-
-    opacity: 1;
-
-    transform:
-      translateY(0);
-
-  }
-
-}
-
-
-/* =========================================================
-   SOBRE
-   ========================================================= */
-
-section p {
-
-  width: 100%;
-
-  margin-bottom: 15px;
-
-  padding: 18px;
-
-  color: #d4e3e8;
-
-  font-size: .96rem;
-
-  line-height: 1.7;
-
-  border-left:
-    2px solid
-    #00d9ff;
-
-  border-radius:
-    0 14px 14px 0;
-
-  background:
-    linear-gradient(
-      90deg,
-      rgba(0,217,255,.07),
-      rgba(0,217,255,.01)
-    );
-
-  animation:
-    aparecerTexto
-    .6s ease both;
-
-}
-
-
-@keyframes aparecerTexto {
-
-  from {
-
-    opacity: 0;
-
-    transform:
-      translateX(-15px);
-
-  }
-
-  to {
-
-    opacity: 1;
-
-    transform:
-      translateX(0);
-
-  }
-
-}
-
-
-/* =========================================================
-   BOTÃO VOLTAR AO TOPO
-   ========================================================= */
-
-#btnTopo {
-
-  position: fixed;
-
-  right: 16px;
-
-  bottom:
-    max(17px, env(safe-area-inset-bottom));
-
-  width: 46px;
-
-  height: 46px;
+/* ========================================
+   ANIMAÇÃO DE CARREGAMENTO
+======================================== */
+
+.loading-foto {
+  position: absolute;
 
   display: none;
-
   align-items: center;
-
   justify-content: center;
+}
 
-  border:
-    1px solid
-    rgba(255,255,255,.2);
+.loading-foto.ativo {
+  display: flex;
+}
+
+.spinner-foto {
+  width: 38px;
+  height: 38px;
+
+  border: 3px solid rgba(255,255,255,.12);
+  border-top-color: #fff;
 
   border-radius: 50%;
 
-  background:
-    linear-gradient(
-      135deg,
-      #00d9ff,
-      #008cff
-    );
-
-  color: #001018;
-
-  font-size: 1.3rem;
-
-  font-weight: 800;
-
-  z-index: 500;
-
-  box-shadow:
-    0 0 20px
-    rgba(0,217,255,.35);
-
-  cursor: pointer;
-
-  transition:
-    .25s ease;
-
+  animation: girar .8s linear infinite;
 }
 
-
-#btnTopo:active {
-
-  transform:
-    scale(.9);
-
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
+/* ========================================
+   BLOQUEIO DO SCROLL
+======================================== */
 
-/* =========================================================
-   RODAPÉ
-   ========================================================= */
-
-footer {
-
-  width: 100%;
-
-  padding:
-    25px 15px;
-
-  text-align: center;
-
-  color: #71838a;
-
-  font-size: .82rem;
-
+body.no-scroll {
+  overflow: hidden;
+  height: 100vh;
 }
 
-
-/* =========================================================
-   TELAS MAIORES
-   ========================================================= */
-
-@media (min-width: 701px) {
-
-  .galeria {
-
-    grid-template-columns:
-      repeat(
-        3,
-        minmax(0,1fr)
-      );
-
-  }
-
-
-  .galeria img {
-
-    height: 220px;
-
-  }
-
-
-  .playlist {
-
-    grid-template-columns:
-      repeat(
-        2,
-        minmax(0,1fr)
-      );
-
-  }
-
-
-  .hero-fullscreen {
-
-    min-height:
-      calc(100vh - 70px);
-
-    min-height:
-      calc(100dvh - 70px);
-
-  }
-
-
-  .tela-cheia img {
-
-    max-width: 85vw !important;
-
-    max-height: 80dvh !important;
-
-  }
-
-}
-
-
-/* =========================================================
-   CELULARES
-   ========================================================= */
-
-@media (max-width: 700px) {
-
-  .tela-cheia {
-
-    padding:
-      70px
-      12px
-      60px
-      12px;
-
-  }
-
-
-  .tela-cheia img {
-
-    width: auto !important;
-
-    height: auto !important;
-
-    max-width: 90vw !important;
-
-    max-height: 68dvh !important;
-
-  }
-
-}
-
-
-/* =========================================================
+/* ========================================
    CELULARES PEQUENOS
-   ========================================================= */
+======================================== */
 
-@media (max-width: 380px) {
-
-  .hero-content {
-
-    gap: 18px;
-
-  }
-
-
-  .menu-hero {
-
-    gap: 9px;
-
-  }
-
-
-  .menu-hero a {
-
-    min-height: 52px;
-
-    font-size: .9rem;
-
-  }
-
-
+@media (max-width: 360px) {
   .galeria {
-
     gap: 8px;
-
+    padding: 8px;
   }
-
 
   .galeria img {
-
-    height: 145px;
-
+    border-radius: 5px;
   }
-
-
-  .header-paginas h1 {
-
-    font-size: 1.9rem;
-
-  }
-
-
-  .tela-cheia {
-
-    padding:
-      65px
-      10px
-      55px
-      10px;
-
-  }
-
-
-  .tela-cheia img {
-
-    max-width: 92vw !important;
-
-    max-height: 66dvh !important;
-
-  }
-
 }
 
-
-/* =========================================================
-   REDUÇÃO DE ANIMAÇÕES
-   ========================================================= */
+/* ========================================
+   ACESSIBILIDADE
+======================================== */
 
 @media (prefers-reduced-motion: reduce) {
-
   *,
   *::before,
   *::after {
-
-    animation-duration:
-      .01ms !important;
-
-    animation-iteration-count:
-      1 !important;
-
-    scroll-behavior:
-      auto !important;
-
-    transition-duration:
-      .01ms !important;
-
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
   }
-
-}
-
-
-/* =========================================================
-   BOTÃO WHATSAPP
-   ========================================================= */
-
-.btn-whatsapp {
-
-  width: 72px;
-
-  height: 72px;
-
-  display: flex;
-
-  align-items: center;
-
-  justify-content: center;
-
-  margin:
-    8px auto 5px;
-
-  border-radius: 50%;
-
-  background: #25D366;
-
-  text-decoration: none;
-
-  box-shadow:
-    0 0 20px
-    rgba(37, 211, 102, .35),
-
-    0 8px 25px
-    rgba(0, 0, 0, .4);
-
-  transition:
-    transform .25s ease,
-    box-shadow .25s ease;
-
-}
-
-
-.icone-whatsapp {
-
-  width: 43px;
-
-  height: 43px;
-
-  fill: #fff;
-
-}
-
-
-.btn-whatsapp:hover {
-
-  transform:
-    scale(1.08);
-
-  box-shadow:
-    0 0 30px
-    rgba(37, 211, 102, .55),
-
-    0 10px 30px
-    rgba(0, 0, 0, .45);
-
-}
-
-
-.btn-whatsapp:active {
-
-  transform:
-    scale(.92);
-
-}
-
-
-.contato-whatsapp {
-
-  display: inline-flex;
-
-  align-items: center;
-
-  justify-content: center;
-
-  gap: 9px;
-
-  color: #25D366 !important;
-
-  text-decoration: none !important;
-
-  font-weight: 700;
-
-  transition: .25s ease;
-
-}
-
-
-.contato-whatsapp .icone-whatsapp {
-
-  width: 28px;
-
-  height: 28px;
-
-  fill: #25D366;
-
-  flex-shrink: 0;
-
-}
-
-
-.contato-whatsapp:hover {
-
-  transform:
-    translateY(-2px);
-
-  filter:
-    drop-shadow(
-      0 0 8px
-      rgba(37, 211, 102, .4)
-    );
-
-}
-
-
-.contato-whatsapp:active {
-
-  transform:
-    scale(.95);
-
 }
